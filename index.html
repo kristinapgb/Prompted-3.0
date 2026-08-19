@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompted</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+
+    <section id="home" class="view is-on">
+      <div class="modes" role="tablist" aria-label="mode">
+        <button class="mode" role="tab" data-mode="impromptu" aria-selected="false">
+          impromptu
+        </button>
+        <button class="mode is-on" role="tab" data-mode="debate" aria-selected="true">
+          debate
+        </button>
+      </div>
+
+      <p class="lede">
+        Spin a topic, set a research timer, then start the speech timer whenever
+        you’re ready.
+      </p>
+
+      <p class="kicker" id="kicker">your topic</p>
+      <p class="topic" id="topic" aria-live="polite">spin to draw a motion.</p>
+      <p class="meta" id="meta"></p>
+
+      <div class="bar">
+        <button type="button" class="pill" id="spin">spin</button>
+        <button type="button" class="pill ghost" id="start-timer" disabled>
+          start 15 min research
+        </button>
+        <button type="button" class="gear" id="open-settings" aria-label="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"
+            />
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              d="M19.4 12.9a7.6 7.6 0 0 0 .1-1.8l2-1.5-2-3.4-2.4 1a7.4 7.4 0 0 0-1.5-.9L15.2 3h-4.4l-.4 2.3a7.4 7.4 0 0 0-1.5.9l-2.4-1-2 3.4 2 1.5a7.6 7.6 0 0 0 .1 1.8l-2 1.5 2 3.4 2.4-1c.5.4 1 .7 1.5.9l.4 2.3h4.4l.4-2.3c.5-.2 1-.5 1.5-.9l2.4 1 2-3.4-2-1.5Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="timer-view" class="view" hidden>
+      <p class="timer-kicker" id="timer-kicker"></p>
+      <p class="timer-state" id="timer-state">researching</p>
+      <div class="dial" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 200 200">
+          <circle class="track" cx="100" cy="100" r="86" />
+          <circle class="progress" id="ring" cx="100" cy="100" r="86" />
+        </svg>
+        <span class="notch"></span>
+        <p class="digits" id="digits">15:00</p>
+      </div>
+      <p class="caption" id="timer-caption">Research.</p>
+      <div class="timer-bar">
+        <button type="button" class="pill" id="timer-done">done researching</button>
+        <button type="button" class="text-link" id="timer-close">Close</button>
+      </div>
+    </section>
+
+    <div id="settings" class="overlay" hidden>
+      <div class="sheet" role="dialog" aria-labelledby="settings-title">
+        <div class="sheet-top">
+          <h2 id="settings-title">settings</h2>
+          <button type="button" class="text-link" id="close-settings">Close</button>
+        </div>
+
+        <label class="field">
+          <span>research</span>
+          <span class="stepper">
+            <button type="button" data-step="research" data-delta="-1">−</button>
+            <input id="research-mins" type="number" min="1" max="60" value="15" />
+            <button type="button" data-step="research" data-delta="1">+</button>
+          </span>
+          <em>1–60 minutes</em>
+        </label>
+
+        <label class="field">
+          <span>speaking</span>
+          <span class="stepper">
+            <button type="button" data-step="speaking" data-delta="-1">−</button>
+            <input id="speaking-mins" type="number" min="1" max="20" value="7" />
+            <button type="button" data-step="speaking" data-delta="1">+</button>
+          </span>
+          <em>1–20 minutes</em>
+        </label>
+
+        <label class="toggle">
+          <input id="rand-side" type="checkbox" checked />
+          <span>randomise government or opposition</span>
+        </label>
+        <label class="toggle">
+          <input id="rand-role" type="checkbox" checked />
+          <span>randomise role</span>
+        </label>
+
+        <div id="category-wrap">
+          <p class="field-label">categories</p>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
